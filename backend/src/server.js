@@ -2,6 +2,7 @@ import express from "express";
 import { ENV } from "./config/env.js";
 import { db } from "./config/db.js";
 import { Favourites } from "./db/schema.js";
+import { and, eq } from "drizzle-orm";
 
 const app = express();
 const PORT = ENV.PORT || 3000;
@@ -34,6 +35,24 @@ app.post("/api/favourites", async (req, res) => {
     res.status(201).json(newFavourite[0]);
   } catch (err) {
     console.log("Error adding favourite:", err);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
+app.delete("/api/favourites/:userId/:recipeId", async (req, res) => {
+  try {
+    const { userId, recipeId } = req.params;
+    await db
+      .delete(Favourites)
+      .where(
+        and(
+          eq(Favourites.userId, userId),
+          eq(Favourites.recipeId, parseInt(recipeId))
+        )
+      );
+    res.status(200).json({ message: "Favourite deleted successfully" });
+  } catch (err) {
+    console.log("Error deleting favourite:", err);
     res.status(500).json({ error: "Something went wrong" });
   }
 });
