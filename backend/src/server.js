@@ -57,6 +57,20 @@ app.delete("/api/favourites/:userId/:recipeId", async (req, res) => {
   }
 });
 
+app.get("/api/favourites/:userId", async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const favourites = await db
+      .select()
+      .from(Favourites)
+      .where(eq(Favourites.userId, userId));
+    res.status(200).json(favourites);
+  } catch (err) {
+    console.log("Error fetching favourites:", err);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
