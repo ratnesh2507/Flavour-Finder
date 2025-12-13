@@ -79,7 +79,7 @@ const RecipeDetailScreen = () => {
       if (isSaved) {
         // remove from favorites
         const response = await fetch(
-          `${API_URL}/favorites/${userId}/${recipeId}`,
+          `${API_URL}/favourites/${userId}/${recipeId}`,
           {
             method: "DELETE",
           }
@@ -89,7 +89,7 @@ const RecipeDetailScreen = () => {
         setIsSaved(false);
       } else {
         // add to favorites
-        const response = await fetch(`${API_URL}/favorites`, {
+        const response = await fetch(`${API_URL}/favourites`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
