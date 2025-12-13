@@ -22,7 +22,7 @@ app.post("/api/favourites", async (req, res) => {
   try {
     const { userId, recipeId, title, image, cookTime, servings } = req.body;
 
-    if (!userId || !recipeId || !title) {
+    if (!userId || recipeId === undefined || !title) {
       return res.status(400).json({ error: "Missing required fields" });
     }
     const newFavourite = await db
