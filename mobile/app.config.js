@@ -7,9 +7,26 @@ export default {
     scheme: "flavourfinder",
     version: "1.0.0",
     orientation: "portrait",
+    description: "Find the best flavours near you with Flavour Finder!",
 
     android: {
       package: "com.anonymous.mobile",
+      icon: "./assets/icon.png", // Your square app icon
+      adaptiveIcon: {
+        foregroundImage: "./assets/adaptive-icon.png", // optional
+        backgroundColor: "#ffffff",
+      },
+    },
+
+    ios: {
+      bundleIdentifier: "com.anonymous.mobile",
+      icon: "./assets/icon.png",
+    },
+
+    splash: {
+      image: "./assets/splash.png", // Your splash image
+      resizeMode: "contain",
+      backgroundColor: "#ffffff",
     },
 
     extra: {
