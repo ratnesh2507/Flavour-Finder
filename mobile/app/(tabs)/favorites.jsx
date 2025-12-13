@@ -23,9 +23,10 @@ const FavoritesScreen = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!user?.id) return;
     const loadFavorites = async () => {
       try {
-        const response = await fetch(`${API_URL}/favorites/${user.id}`);
+        const response = await fetch(`${API_URL}/favourites/${user.id}`);
         if (!response.ok) throw new Error("Failed to fetch favorites");
 
         const favorites = await response.json();
@@ -46,7 +47,7 @@ const FavoritesScreen = () => {
     };
 
     loadFavorites();
-  }, [user.id]);
+  }, [user?.id]);
 
   const handleSignOut = () => {
     Alert.alert("Logout", "Are you sure you want to logout?", [
