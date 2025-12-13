@@ -13,7 +13,7 @@ export default {
       package: "com.anonymous.mobile",
       icon: "./assets/icon.png", // Your square app icon
       adaptiveIcon: {
-        foregroundImage: "./assets/adaptive-icon.png", // optional
+        foregroundImage: "./assets/images/adaptive-icon.png", // optional
         backgroundColor: "#ffffff",
       },
     },
