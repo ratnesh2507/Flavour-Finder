@@ -57,7 +57,7 @@ const SignInScreen = () => {
       <KeyboardAvoidingView
         style={authStyles.keyboardView}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
-        keyboardVerticalOffset={Platform.OS === "ios" ? 64 : 64}
+        keyboardVerticalOffset={64}
       >
         <ScrollView
           contentContainerStyle={authStyles.scrollContent}
